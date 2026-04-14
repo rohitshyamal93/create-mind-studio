@@ -67,7 +67,7 @@ const HomePage = () => {
   const stepColors = ["bg-[#F5B731]", "bg-green-400", "bg-blue-400"];
 
   return (
-    <div>
+    <div className="overflow-x-hidden">
 
       {/*══════════════════════════════════════════════
           HERO — premium yellow, single CTA
