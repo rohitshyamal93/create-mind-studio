@@ -110,3 +110,18 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Doodle decorations */
 .doodle { pointer-events: none; }
+
+/* Programs section — scroll fade-in */
+.program-animate {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1);
+}
+.program-animate.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.program-animate:nth-child(2) { transition-delay: 0.08s; }
+.program-animate:nth-child(3) { transition-delay: 0.16s; }
+.program-animate:nth-child(4) { transition-delay: 0.24s; }
+.program-animate:nth-child(5) { transition-delay: 0.32s; }
