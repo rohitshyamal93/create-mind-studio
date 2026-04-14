@@ -12,6 +12,7 @@ import DashboardPage from "./pages/DashboardPage";
 import QuizGeneratorPage from "./pages/QuizGeneratorPage";
 import LMSLoginPage from "./pages/LMSLoginPage";
 import ContactPage from "./pages/ContactPage";
+import OurProgramsPage from "./pages/OurProgramsPage";
 import "./App.css";
 
 const Layout = () => (
@@ -39,6 +40,7 @@ function App() {
             <Route path="/quiz" element={<QuizGeneratorPage />} />
             <Route path="/login" element={<LMSLoginPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/programs" element={<OurProgramsPage />} />
           </Route>
         </Routes>
       </BrowserRouter>

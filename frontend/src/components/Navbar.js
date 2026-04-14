@@ -20,9 +20,10 @@ const Navbar = () => {
   const close = () => setMobileOpen(false);
 
   const navLinks = [
-    { label: "Home", path: "/" },
-    { label: "Store", path: "/store" },
-    { label: "Contact", path: "/contact" },
+    { label: "Home",        path: "/"         },
+    { label: "Our Programs",path: "/programs"  },
+    { label: "Store",       path: "/store"     },
+    { label: "Contact",     path: "/contact"   },
   ];
   const aiLinks = [
     { label: "AI Study Assistant", path: "/ai-assistant" },

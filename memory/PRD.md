@@ -80,10 +80,12 @@ Build a modern, fully responsive multi-page EdTech website for "Create Mind Stud
 
 ## Prioritized Backlog
 
-### P0 — Critical (Do Next)
-- [ ] Update ProductDetailPage.js and CheckoutPage.js to yellow/charcoal theme
-- [ ] Run comprehensive testing agent (frontend + backend)
-- [ ] Update test_credentials.md with verified credentials
+### P0 — Done
+- [x] ProductDetailPage.js and CheckoutPage.js updated to yellow/charcoal theme
+- [x] Our Programs moved to dedicated page (/programs) with navbar link
+- [x] Hero redesigned — single CTA, geometric shapes, label pill, premium layout
+- [x] App.js route /programs added
+- [x] Backend all endpoints verified (auth, products, AI chat, quiz, analytics, orders)
 
 ### P1 — High
 - [ ] Verify AI features end-to-end (chat, quiz, analytics)
