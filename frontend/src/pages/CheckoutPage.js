@@ -63,50 +63,78 @@ const CheckoutPage = () => {
     }
   };
 
+  /* ── Order Success Screen ── */
   if (orderDone) return (
-    <div className="min-h-screen bg-slate-50 pt-16 flex items-center justify-center">
-      <div className="bg-white rounded-3xl border border-slate-200 p-12 max-w-md w-full text-center shadow-xl mx-4">
+    <div className="min-h-screen bg-[#FDF9F1] pt-16 flex items-center justify-center">
+      <div className="bg-white rounded-3xl border border-[#F5EDD8] p-12 max-w-md w-full text-center shadow-xl mx-4" data-testid="order-success-card">
         <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
           <CheckCircle size={36} className="text-green-500" />
         </div>
-        <h2 className="text-2xl font-bold text-slate-900 mb-2" style={{ fontFamily: "'Outfit', sans-serif" }}>Order Confirmed!</h2>
-        <p className="text-slate-500 mb-2">Order ID: <span className="font-mono text-xs text-slate-700 bg-slate-100 px-2 py-0.5 rounded">{orderDone.order_id.slice(0, 16)}...</span></p>
-        <p className="text-slate-600 mb-6">Thank you for your order. We'll send a confirmation to your email shortly.</p>
-        <div className="bg-slate-50 rounded-2xl p-4 mb-6 text-left">
-          <div className="flex justify-between text-sm mb-1"><span className="text-slate-500">Product</span><span className="font-medium text-slate-800">{orderDone.product_title}</span></div>
-          <div className="flex justify-between text-sm mb-1"><span className="text-slate-500">Quantity</span><span className="font-medium text-slate-800">{orderDone.quantity}</span></div>
-          <div className="flex justify-between text-sm font-bold mt-2 pt-2 border-t border-slate-200"><span className="text-slate-800">Total Paid</span><span className="text-teal-600">₹{orderDone.total.toLocaleString()}</span></div>
+        <h2 className="text-2xl font-black text-[#1A1A2E] mb-2">Order Confirmed!</h2>
+        <p className="text-[#1A1A2E]/55 mb-2">
+          Order ID:{" "}
+          <span className="font-mono text-xs text-[#1A1A2E] bg-[#F5EDD8]/60 px-2 py-0.5 rounded">
+            {orderDone.order_id.slice(0, 16)}...
+          </span>
+        </p>
+        <p className="text-[#1A1A2E]/60 mb-6">Thank you for your order. We'll send a confirmation to your email shortly.</p>
+        <div className="bg-[#FDF9F1] rounded-2xl p-4 mb-6 text-left border border-[#F5EDD8]">
+          <div className="flex justify-between text-sm mb-1">
+            <span className="text-[#1A1A2E]/55">Product</span>
+            <span className="font-semibold text-[#1A1A2E]">{orderDone.product_title}</span>
+          </div>
+          <div className="flex justify-between text-sm mb-1">
+            <span className="text-[#1A1A2E]/55">Quantity</span>
+            <span className="font-semibold text-[#1A1A2E]">{orderDone.quantity}</span>
+          </div>
+          <div className="flex justify-between text-sm font-bold mt-2 pt-2 border-t border-[#F5EDD8]">
+            <span className="text-[#1A1A2E]">Total Paid</span>
+            <span className="text-[#F5B731]">₹{orderDone.total.toLocaleString()}</span>
+          </div>
         </div>
         <div className="flex gap-3">
-          <Link to="/" className="flex-1 text-center border border-slate-200 text-slate-700 py-3 rounded-full font-medium hover:bg-slate-50 transition-all">Home</Link>
-          <Link to="/store" className="flex-1 text-center bg-gradient-to-r from-teal-500 to-blue-600 text-white py-3 rounded-full font-semibold hover:-translate-y-0.5 transition-all" data-testid="continue-shopping-btn">Shop More</Link>
+          <Link to="/" className="flex-1 text-center border border-[#F5EDD8] text-[#1A1A2E] py-3 rounded-full font-semibold hover:bg-[#FDF9F1] transition-all">
+            Home
+          </Link>
+          <Link
+            to="/store"
+            className="flex-1 text-center bg-[#1A1A2E] text-white py-3 rounded-full font-bold hover:bg-[#F5B731] hover:text-[#1A1A2E] transition-all"
+            data-testid="continue-shopping-btn"
+          >
+            Shop More
+          </Link>
         </div>
       </div>
     </div>
   );
 
+  /* ── Loading / No product ── */
   if (!product) return (
-    <div className="min-h-screen bg-slate-50 pt-16 flex items-center justify-center">
+    <div className="min-h-screen bg-[#FDF9F1] pt-16 flex items-center justify-center">
       <div className="text-center">
-        <div className="w-12 h-12 border-4 border-teal-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-        <p className="text-slate-500">{productId ? "Loading product..." : "No product selected"}</p>
-        {!productId && <Link to="/store" className="text-teal-600 mt-2 block hover:underline">Go to Store</Link>}
+        <div className="w-12 h-12 border-4 border-[#F5B731] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+        <p className="text-[#1A1A2E]/55">{productId ? "Loading product..." : "No product selected"}</p>
+        {!productId && <Link to="/store" className="text-[#F5B731] mt-2 block hover:underline font-semibold">Go to Store</Link>}
       </div>
     </div>
   );
 
   const payMethods = [
-    { id: "upi", label: "UPI / Wallet", icon: Smartphone },
-    { id: "card", label: "Credit / Debit Card", icon: CreditCard },
-    { id: "netbanking", label: "Net Banking", icon: Building },
+    { id: "upi",        label: "UPI / Wallet",         icon: Smartphone },
+    { id: "card",       label: "Credit / Debit Card",  icon: CreditCard },
+    { id: "netbanking", label: "Net Banking",           icon: Building   },
   ];
 
   const Input = ({ field, placeholder, type = "text" }) => (
     <div>
       <input
-        type={type} placeholder={placeholder} value={form[field]}
+        type={type}
+        placeholder={placeholder}
+        value={form[field]}
         onChange={e => setForm(f => ({ ...f, [field]: e.target.value }))}
-        className={`w-full px-4 py-3 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all ${errors[field] ? "border-red-400 bg-red-50" : "border-slate-200 bg-white"}`}
+        className={`w-full px-4 py-3 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F5B731]/25 focus:border-[#F5B731] transition-all ${
+          errors[field] ? "border-red-400 bg-red-50" : "border-[#F5EDD8] bg-white"
+        }`}
         data-testid={`checkout-${field}`}
       />
       {errors[field] && <p className="text-xs text-red-500 mt-1">{errors[field]}</p>}
@@ -114,116 +142,177 @@ const CheckoutPage = () => {
   );
 
   return (
-    <div className="page-enter min-h-screen bg-slate-50 pt-16">
+    <div className="page-enter min-h-screen bg-[#FDF9F1] pt-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-sm text-slate-500 hover:text-teal-600 mb-8 transition-colors">
+
+        <button
+          onClick={() => navigate(-1)}
+          className="flex items-center gap-2 text-sm text-[#1A1A2E]/55 hover:text-[#F5B731] mb-8 transition-colors"
+        >
           <ArrowLeft size={16} /> Back to Product
         </button>
-        <h1 className="text-3xl font-bold text-slate-900 mb-8" style={{ fontFamily: "'Outfit', sans-serif" }}>Checkout</h1>
+
+        <h1 className="text-3xl font-black text-[#1A1A2E] mb-8">Checkout</h1>
 
         <div className="grid lg:grid-cols-5 gap-8">
-          {/* Left: Form */}
+
+          {/* ── Left: Forms ── */}
           <div className="lg:col-span-3 space-y-6">
+
             {/* Shipping Info */}
-            <div className="bg-white rounded-3xl border border-slate-200 p-6">
-              <h2 className="font-semibold text-slate-900 mb-5 flex items-center gap-2" style={{ fontFamily: "'Outfit', sans-serif" }}>
-                <Truck size={18} className="text-teal-500" /> Shipping Information
+            <div className="bg-white rounded-3xl border border-[#F5EDD8] p-6 shadow-sm">
+              <h2 className="font-black text-[#1A1A2E] mb-5 flex items-center gap-2">
+                <Truck size={18} className="text-[#F5B731]" /> Shipping Information
               </h2>
               <div className="grid grid-cols-2 gap-4">
                 <div className="col-span-2"><Input field="name" placeholder="Full Name" /></div>
                 <Input field="email" placeholder="Email Address" type="email" />
                 <Input field="phone" placeholder="Phone Number" type="tel" />
-                <div className="col-span-2"><Input field="address" placeholder="Shipping Address (House No, Street, City, State, PIN)" /></div>
+                <div className="col-span-2">
+                  <Input field="address" placeholder="Shipping Address (House No, Street, City, State, PIN)" />
+                </div>
               </div>
             </div>
 
             {/* Coupon */}
-            <div className="bg-white rounded-3xl border border-slate-200 p-6">
-              <h2 className="font-semibold text-slate-900 mb-4 flex items-center gap-2" style={{ fontFamily: "'Outfit', sans-serif" }}>
-                <Tag size={18} className="text-teal-500" /> Coupon Code
+            <div className="bg-white rounded-3xl border border-[#F5EDD8] p-6 shadow-sm">
+              <h2 className="font-black text-[#1A1A2E] mb-4 flex items-center gap-2">
+                <Tag size={18} className="text-[#F5B731]" /> Coupon Code
               </h2>
               <div className="flex gap-3">
                 <input
-                  type="text" placeholder="Enter coupon code (Try: MINDLAB10)"
-                  value={coupon} onChange={e => setCoupon(e.target.value)}
+                  type="text"
+                  placeholder="Enter coupon code (Try: MINDLAB10)"
+                  value={coupon}
+                  onChange={e => setCoupon(e.target.value)}
                   disabled={couponApplied}
-                  className="flex-1 px-4 py-3 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 disabled:bg-slate-50 disabled:text-slate-400 transition-all"
+                  className="flex-1 px-4 py-3 text-sm border border-[#F5EDD8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F5B731]/25 focus:border-[#F5B731] disabled:bg-[#FDF9F1] disabled:text-[#1A1A2E]/40 transition-all"
                   data-testid="coupon-input"
                 />
-                <button onClick={applyCoupon} disabled={couponApplied} data-testid="apply-coupon-btn"
-                  className={`px-5 py-3 rounded-xl text-sm font-semibold transition-all ${couponApplied ? "bg-green-100 text-green-600 cursor-default" : "bg-gradient-to-r from-teal-500 to-blue-600 text-white hover:-translate-y-0.5"}`}>
+                <button
+                  onClick={applyCoupon}
+                  disabled={couponApplied}
+                  data-testid="apply-coupon-btn"
+                  className={`px-5 py-3 rounded-xl text-sm font-bold transition-all ${
+                    couponApplied
+                      ? "bg-green-100 text-green-600 cursor-default"
+                      : "bg-[#1A1A2E] text-white hover:bg-[#F5B731] hover:text-[#1A1A2E] hover:-translate-y-0.5"
+                  }`}
+                >
                   {couponApplied ? "Applied!" : "Apply"}
                 </button>
               </div>
-              {couponApplied && <p className="text-xs text-green-600 mt-2 flex items-center gap-1"><CheckCircle size={12} /> MINDLAB10 — 10% off applied!</p>}
+              {couponApplied && (
+                <p className="text-xs text-green-600 mt-2 flex items-center gap-1">
+                  <CheckCircle size={12} /> MINDLAB10 — 10% off applied!
+                </p>
+              )}
             </div>
 
             {/* Payment Method */}
-            <div className="bg-white rounded-3xl border border-slate-200 p-6">
-              <h2 className="font-semibold text-slate-900 mb-4 flex items-center gap-2" style={{ fontFamily: "'Outfit', sans-serif" }}>
-                <CreditCard size={18} className="text-teal-500" /> Payment Method
+            <div className="bg-white rounded-3xl border border-[#F5EDD8] p-6 shadow-sm">
+              <h2 className="font-black text-[#1A1A2E] mb-4 flex items-center gap-2">
+                <CreditCard size={18} className="text-[#F5B731]" /> Payment Method
               </h2>
               <div className="space-y-3">
                 {payMethods.map(m => (
-                  <button key={m.id} onClick={() => setPayMethod(m.id)} data-testid={`payment-${m.id}`}
-                    className={`w-full flex items-center gap-3 p-4 rounded-2xl border-2 transition-all ${payMethod === m.id ? "border-teal-500 bg-teal-50" : "border-slate-200 hover:border-slate-300"}`}>
-                    <m.icon size={20} className={payMethod === m.id ? "text-teal-600" : "text-slate-400"} />
-                    <span className={`font-medium text-sm ${payMethod === m.id ? "text-teal-700" : "text-slate-600"}`}>{m.label}</span>
-                    <div className={`ml-auto w-4 h-4 rounded-full border-2 flex items-center justify-center ${payMethod === m.id ? "border-teal-500 bg-teal-500" : "border-slate-300"}`}>
+                  <button
+                    key={m.id}
+                    onClick={() => setPayMethod(m.id)}
+                    data-testid={`payment-${m.id}`}
+                    className={`w-full flex items-center gap-3 p-4 rounded-2xl border-2 transition-all ${
+                      payMethod === m.id
+                        ? "border-[#F5B731] bg-[#F5B731]/10"
+                        : "border-[#F5EDD8] hover:border-[#F5B731]/40"
+                    }`}
+                  >
+                    <m.icon size={20} className={payMethod === m.id ? "text-[#1A1A2E]" : "text-[#1A1A2E]/40"} />
+                    <span className={`font-semibold text-sm ${payMethod === m.id ? "text-[#1A1A2E]" : "text-[#1A1A2E]/60"}`}>
+                      {m.label}
+                    </span>
+                    <div className={`ml-auto w-4 h-4 rounded-full border-2 flex items-center justify-center ${payMethod === m.id ? "border-[#F5B731] bg-[#F5B731]" : "border-[#F5EDD8]"}`}>
                       {payMethod === m.id && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
                     </div>
                   </button>
                 ))}
               </div>
-              <div className="flex items-center gap-2 mt-4 p-3 bg-amber-50 rounded-xl border border-amber-200">
-                <Shield size={14} className="text-amber-600 flex-shrink-0" />
-                <p className="text-xs text-amber-700">Payment powered by Razorpay — 100% secure & encrypted</p>
+              <div className="flex items-center gap-2 mt-4 p-3 bg-[#F5B731]/10 rounded-xl border border-[#F5B731]/30">
+                <Shield size={14} className="text-[#1A1A2E] flex-shrink-0" />
+                <p className="text-xs text-[#1A1A2E]/70">Payment powered by Razorpay — 100% secure & encrypted</p>
               </div>
             </div>
           </div>
 
-          {/* Right: Summary */}
+          {/* ── Right: Order Summary ── */}
           <div className="lg:col-span-2">
-            <div className="bg-white rounded-3xl border border-slate-200 p-6 sticky top-24">
-              <h2 className="font-semibold text-slate-900 mb-5" style={{ fontFamily: "'Outfit', sans-serif" }}>Order Summary</h2>
+            <div className="bg-white rounded-3xl border border-[#F5EDD8] p-6 sticky top-24 shadow-sm">
+              <h2 className="font-black text-[#1A1A2E] mb-5">Order Summary</h2>
 
               {/* Product */}
-              <div className="flex gap-4 mb-5 pb-5 border-b border-slate-100">
-                <img src={product.image} alt={product.title} className="w-16 h-16 object-cover rounded-xl flex-shrink-0" />
+              <div className="flex gap-4 mb-5 pb-5 border-b border-[#F5EDD8]">
+                <img src={product.image} alt={product.title} className="w-16 h-16 object-cover rounded-xl flex-shrink-0 border border-[#F5EDD8]" />
                 <div className="flex-1 min-w-0">
-                  <p className="font-medium text-slate-900 text-sm truncate">{product.title}</p>
-                  <p className="text-xs text-slate-500 mt-0.5">{product.category}</p>
-                  {/* Qty */}
+                  <p className="font-bold text-[#1A1A2E] text-sm truncate">{product.title}</p>
+                  <p className="text-xs text-[#1A1A2E]/45 mt-0.5">{product.category}</p>
+                  {/* Qty controls */}
                   <div className="flex items-center gap-2 mt-2">
-                    <button onClick={() => setQty(q => Math.max(1, q - 1))} className="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-slate-200 transition-colors font-bold" data-testid="qty-minus">-</button>
-                    <span className="text-sm font-semibold text-slate-900 w-6 text-center" data-testid="qty-value">{qty}</span>
-                    <button onClick={() => setQty(q => Math.min(product.stock, q + 1))} className="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-slate-200 transition-colors font-bold" data-testid="qty-plus">+</button>
+                    <button
+                      onClick={() => setQty(q => Math.max(1, q - 1))}
+                      className="w-7 h-7 rounded-lg bg-[#F5EDD8]/60 flex items-center justify-center text-[#1A1A2E] hover:bg-[#F5B731]/30 transition-colors font-bold"
+                      data-testid="qty-minus"
+                    >-</button>
+                    <span className="text-sm font-bold text-[#1A1A2E] w-6 text-center" data-testid="qty-value">{qty}</span>
+                    <button
+                      onClick={() => setQty(q => Math.min(product.stock, q + 1))}
+                      className="w-7 h-7 rounded-lg bg-[#F5EDD8]/60 flex items-center justify-center text-[#1A1A2E] hover:bg-[#F5B731]/30 transition-colors font-bold"
+                      data-testid="qty-plus"
+                    >+</button>
                   </div>
                 </div>
               </div>
 
               {/* Price Breakdown */}
               <div className="space-y-3 text-sm mb-5">
-                <div className="flex justify-between"><span className="text-slate-500">Price ({qty}x)</span><span className="font-medium text-slate-800">₹{base.toLocaleString()}</span></div>
-                <div className="flex justify-between"><span className="text-slate-500">GST (18%)</span><span className="font-medium text-slate-800">₹{gst.toLocaleString()}</span></div>
                 <div className="flex justify-between">
-                  <span className="flex items-center gap-1 text-slate-500"><Truck size={13} /> Shipping</span>
-                  <span className={shipping === 0 ? "text-green-600 font-medium" : "font-medium text-slate-800"}>{shipping === 0 ? "FREE" : `₹${shipping}`}</span>
+                  <span className="text-[#1A1A2E]/55">Price ({qty}x)</span>
+                  <span className="font-semibold text-[#1A1A2E]">₹{base.toLocaleString()}</span>
                 </div>
-                {couponApplied && <div className="flex justify-between text-green-600"><span>Discount (10%)</span><span>-₹{discount.toLocaleString()}</span></div>}
+                <div className="flex justify-between">
+                  <span className="text-[#1A1A2E]/55">GST (18%)</span>
+                  <span className="font-semibold text-[#1A1A2E]">₹{gst.toLocaleString()}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="flex items-center gap-1 text-[#1A1A2E]/55"><Truck size={13} /> Shipping</span>
+                  <span className={shipping === 0 ? "text-green-600 font-semibold" : "font-semibold text-[#1A1A2E]"}>
+                    {shipping === 0 ? "FREE" : `₹${shipping}`}
+                  </span>
+                </div>
+                {couponApplied && (
+                  <div className="flex justify-between text-green-600">
+                    <span>Discount (10%)</span>
+                    <span>-₹{discount.toLocaleString()}</span>
+                  </div>
+                )}
               </div>
 
-              <div className="border-t border-slate-200 pt-4 flex justify-between items-center mb-6">
-                <span className="font-bold text-slate-900 text-lg" style={{ fontFamily: "'Outfit', sans-serif" }}>Total</span>
-                <span className="font-bold text-2xl gradient-text" style={{ fontFamily: "'Outfit', sans-serif" }}>₹{total.toLocaleString()}</span>
+              <div className="border-t border-[#F5EDD8] pt-4 flex justify-between items-center mb-6">
+                <span className="font-black text-[#1A1A2E] text-lg">Total</span>
+                <span className="font-black text-2xl text-[#F5B731]">₹{total.toLocaleString()}</span>
               </div>
 
-              <button onClick={placeOrder} disabled={loading} data-testid="place-order-btn"
-                className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-teal-500 to-blue-600 text-white font-semibold py-4 rounded-full shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0">
-                {loading ? <><Loader size={18} className="animate-spin" /> Processing...</> : <><ShoppingCart size={18} /> Place Order</>}
+              <button
+                onClick={placeOrder}
+                disabled={loading}
+                data-testid="place-order-btn"
+                className="w-full flex items-center justify-center gap-2 bg-[#1A1A2E] text-white font-bold py-4 rounded-full shadow-lg hover:bg-[#F5B731] hover:text-[#1A1A2E] hover:-translate-y-0.5 transition-all disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0"
+              >
+                {loading
+                  ? <><Loader size={18} className="animate-spin" /> Processing...</>
+                  : <><ShoppingCart size={18} /> Place Order</>
+                }
               </button>
 
-              <div className="flex items-center justify-center gap-4 mt-4 text-xs text-slate-400">
+              <div className="flex items-center justify-center gap-4 mt-4 text-xs text-[#1A1A2E]/40">
                 <span className="flex items-center gap-1"><Shield size={11} /> Secure Checkout</span>
                 <span>•</span>
                 <span className="flex items-center gap-1"><CheckCircle size={11} /> 30-Day Returns</span>
