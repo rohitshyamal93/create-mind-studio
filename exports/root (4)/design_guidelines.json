@@ -1,0 +1,124 @@
+{
+  "project_name": "Create Mind Studio",
+  "domain": "EdTech SaaS",
+  "theme": "Light Mode",
+  "archetype": "Archetype 4 (Swiss & High-Contrast) + Glassmorphism",
+  "typography": {
+    "heading_font": "Outfit",
+    "body_font": "Plus Jakarta Sans",
+    "scales": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter font-bold",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-semibold",
+      "h3": "text-xl sm:text-2xl font-medium",
+      "h4": "text-lg sm:text-xl font-medium",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm uppercase tracking-[0.2em] font-medium"
+    }
+  },
+  "colors": {
+    "background": {
+      "primary": "#F8FAFC",
+      "secondary": "#FFFFFF",
+      "tinted_grey": "#F1F5F9"
+    },
+    "text": {
+      "primary": "#0F172A",
+      "secondary": "#475569",
+      "muted": "#94A3B8"
+    },
+    "brand": {
+      "teal": "#0A9396",
+      "blue": "#2563EB",
+      "purple": "#7C3AED"
+    },
+    "gradients": {
+      "primary": "bg-gradient-to-r from-[#0A9396] via-[#2563EB] to-[#7C3AED]",
+      "subtle": "bg-gradient-to-tr from-[#0A9396]/10 via-[#2563EB]/5 to-[#7C3AED]/10",
+      "text_gradient": "bg-clip-text text-transparent bg-gradient-to-r from-[#0A9396] via-[#2563EB] to-[#7C3AED]"
+    }
+  },
+  "surfaces": {
+    "glassmorphism": "bg-white/70 backdrop-blur-xl border border-white/40 shadow-[0_8px_32px_rgba(0,0,0,0.08)]",
+    "cards_flat": "bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300",
+    "input_fields": "bg-white/50 backdrop-blur-md border border-slate-200 focus:border-[#0A9396] focus:ring-2 focus:ring-[#0A9396]/20 transition-all rounded-xl"
+  },
+  "layout_and_spacing": {
+    "generous_padding": "p-8 md:p-12",
+    "section_gap": "gap-16 md:gap-32",
+    "bento_grid": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6",
+    "container_max": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "anti_pattern_avoidance": "Do not center everything perfectly. Use asymmetric bento grids for features. Maintain strict multi-page layout."
+  },
+  "motion": {
+    "hover": "hover:-translate-y-1 hover:shadow-xl transition-all duration-300 ease-out",
+    "page_transition": "animate-in fade-in slide-in-from-bottom-4 duration-500",
+    "micro_interaction": "active:scale-95 transition-transform"
+  },
+  "components": {
+    "navigation": "Sticky top-0 z-50 glassmorphism py-4. Must use React Router Links (`<Link>`). No single-page hash scrolling.",
+    "buttons": {
+      "primary": "bg-gradient-to-r from-[#0A9396] to-[#2563EB] text-white font-medium rounded-full px-6 py-3 shadow-[0_4px_14px_0_rgba(10,147,150,0.39)] hover:shadow-[0_6px_20px_rgba(10,147,150,0.23)] hover:-translate-y-0.5 transition-all duration-200",
+      "secondary": "bg-white text-slate-800 border border-slate-200 font-medium rounded-full px-6 py-3 hover:border-slate-300 hover:bg-slate-50 transition-all duration-200",
+      "glass": "bg-white/30 backdrop-blur-md text-[#0A9396] border border-white/50 hover:bg-white/50 rounded-full px-6 py-3 transition-all duration-200"
+    },
+    "cards": "Use glassmorphism or cards_flat with nested borders. Inner padding p-8. Rounding rounded-3xl or rounded-2xl.",
+    "data_visualization": "Recharts. Use teal, blue, purple palette for lines/bars. No dark grid lines. Tooltips must have glassmorphism wrapper."
+  },
+  "media": {
+    "icons_library": "lucide-react",
+    "image_urls": {
+      "hero_background": {
+        "url": "https://images.unsplash.com/photo-1760260102924-5792500d9e83?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwzfHxhYnN0cmFjdCUyMGxpZ2h0JTIwdGVjaCUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzc2MDk2Mzk1fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract teal/blue light streak background for hero section overlays"
+      },
+      "hero_student": {
+        "url": "https://images.unsplash.com/photo-1758522484779-b852d5582d52?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDZ8MHwxfHNlYXJjaHwxfHxzdHVkZW50JTIwdXNpbmclMjBsYXB0b3AlMjBzbWlsaW5nfGVufDB8fHx8MTc3NjA5NjM4NXww&ixlib=rb-4.1.0&q=85",
+        "description": "Student working on laptop for hero image or about section"
+      },
+      "product_robotics_1": {
+        "url": "https://images.unsplash.com/photo-1603354351149-e97b9124020d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAxODF8MHwxfHNlYXJjaHwyfHxyb2JvdGljcyUyMGVkdWNhdGlvbiUyMGtpdHxlbnwwfHx8fDE3NzYwOTYzODV8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Robotics kit or STEM educational product image 1"
+      },
+      "product_robotics_2": {
+        "url": "https://images.unsplash.com/photo-1603354350266-a8de3496163b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAxODF8MHwxfHNlYXJjaHwxfHxyb2JvdGljcyUyMGVkdWNhdGlvbiUyMGtpdHxlbnwwfHx8fDE3NzYwOTYzODV8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Robotics kit or STEM educational product image 2"
+      },
+      "ai_assistant_bg": {
+        "url": "https://images.unsplash.com/photo-1771873680097-7506773a2b02?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGxpZ2h0JTIwdGVjaCUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzc2MDk2Mzk1fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract grid light for AI Chatbot background or Quiz generator"
+      },
+      "classroom_tech": {
+        "url": "https://images.unsplash.com/photo-1568585262983-9b54814595a9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHwyfHxyb2JvdGljcyUyMGNsYXNzfGVufDB8fHx8MTc3NjA5NjM5Nnww&ixlib=rb-4.1.0&q=85",
+        "description": "Boy using tablet, for LMS or Dashboard visuals"
+      }
+    }
+  },
+  "pages": {
+    "Home": "Multi-section layout, massive typography. Hero uses glassmorphism cards overlapping abstract backgrounds. Feature showcase using an asymmetrical bento grid.",
+    "Product_Store": "Grid layout. Sidebar filters (categories, price). Product cards must be flat with hover lifts. High-quality imagery from media links.",
+    "Product_Details": "Two-column layout (gallery left, sticky details right). Clean typography. Trust badges. 'Buy Now' uses primary gradient button. Multi-page navigation applies.",
+    "Checkout": "Minimalist layout. Progress indicator. Two-column split: forms on left, summary on right with Razorpay integration CTA. Glassmorphism container over a light tinted grey background.",
+    "AI_Study_Assistant": "Full height layout (h-[calc(100vh-4rem)]). Chat interface in a center glassmorphism container. Soft gradient background. Voice recording UI element with teal pulse animation.",
+    "AI_Progress_Dashboard": "Control room layout. Dense data but clean spacing. Recharts line and bar graphs. Leaderboard table. Minimal shadow, use 1px borders.",
+    "AI_Quiz_Generator": "Focus-centric layout. Large input field inside a glass card. Generative loading state with subtle glowing border.",
+    "LMS_Login": "Split screen or centered glass card over abstract light tech background. JWT Auth forms with toggles.",
+    "Contact": "Simple inquiry form. Big typography for 'Let's talk'. WhatsApp CTA prominently styled in teal/green."
+  },
+  "accessibility": {
+    "contrast": "Ensure text over gradients uses shadow or high contrast.",
+    "testing": "All interactive elements MUST have `data-testid` attributes.",
+    "focus": "focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A9396] rounded"
+  },
+  "instructions_to_main_agent": [
+    "Strictly build a Multi-Page application using React Router (`react-router-dom`). Do NOT implement single-page smooth scrolling sections.",
+    "You are working with `.js` and `.jsx` files, not TypeScript. Write modern React JS syntax.",
+    "Use Tailwind CSS for styling. Do not write custom CSS unless absolutely necessary.",
+    "Implement glassmorphism exactly as defined in `surfaces.glassmorphism`. Keep the base background light (`slate-50`, `white`, or `slate-100`).",
+    "Use `lucide-react` for all icons.",
+    "When using Shadcn components, customize their borders and backgrounds to match the light glassmorphism theme.",
+    "Use 'Outfit' for headings and 'Plus Jakarta Sans' for body text. Make sure to import them via Google Fonts in index.html or global layout.",
+    "Ensure all buttons, inputs, and links have distinct hover and focus states.",
+    "Do not use generic gray backgrounds. Tint grays slightly with blue/teal.",
+    "All interactive elements MUST include a `data-testid` attribute (kebab-case, role-based)."
+  ]
+}

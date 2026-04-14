@@ -86,3 +86,23 @@ frontend/node_modules/.cache/default-development/5.pack
 frontend/node_modules/.cache/default-development/6.pack
 archive.zip
 frontend/node_modules/.cache/default-development/8.pack
+-e 
+# Environment and credential files
+.env
+.env.*
+*.env
+credentials.json
+*.pem
+*.key
+.credentials
+exports/root
+(1)/frontend/node_modules/.cache/default-development/8.pack
+(1)/frontend/node_modules/.cache/default-development/3.pack
+(4)/frontend/node_modules/.cache/default-development/8.pack
+(4)/frontend/node_modules/.cache/default-development/3.pack
+(2)/frontend/node_modules/.cache/default-development/8.pack
+(2)/frontend/node_modules/.cache/default-development/3.pack
+exports/root/frontend/node_modules/.cache/default-development/8.pack
+exports/root/frontend/node_modules/.cache/default-development/3.pack
+(3)/frontend/node_modules/.cache/default-development/8.pack
+(3)/frontend/node_modules/.cache/default-development/3.pack
